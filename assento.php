@@ -1,4 +1,10 @@
 <?php
+/**
+ * Autoria
+ * Nome: Diego 
+ * RA: [2026106090024]
+ * Classe: Assento
+ */
 
 class Assento {
     private $fileira;
@@ -6,27 +12,38 @@ class Assento {
     private $tipo;
 
     public function __construct($fileira, $numero, $tipo) {
+        $this->setFileira($fileira);
+        $this->setNumero($numero);
+        $this->setTipo($tipo);
+    }
+
+    public function setFileira($fileira) {
+        if (!preg_match('/^[A-Z]$/', $fileira)) {
+            throw new InvalidArgumentException("Fileira deve ser uma letra de A a Z.");
+        }
         $this->fileira = $fileira;
+    }
+
+    public function setNumero($numero) {
+        if (!is_int($numero) || $numero <= 0) {
+            throw new InvalidArgumentException("Número do assento deve ser um inteiro positivo.");
+        }
         $this->numero = $numero;
+    }
+
+    public function setTipo($tipo) {
+        $validos = ["Regular", "VIP"];
+        if (!in_array($tipo, $validos, true)) {
+            throw new InvalidArgumentException("Tipo deve ser: " . implode(" ou ", $validos));
+        }
         $this->tipo = $tipo;
     }
 
-    public function getFileira() {
-        return $this->fileira;
-    }
+    public function getFileira() { return $this->fileira; }
+    public function getNumero()  { return $this->numero; }
+    public function getTipo()    { return $this->tipo; }
 
-    public function getNumero() {
-        return $this->numero;
-    }
-
-    public function getTipo() {
-        return $this->tipo;
+    public function __toString() {
+        return "{$this->fileira}{$this->numero} ({$this->tipo})";
     }
 }
-
-$rodrigo = new Assento("A", 1, "VIP");
-$marcela = new Assento("B", 2, "Regular");
-$henrique = new Assento("C", 3, "Regular");
-echo "Assento: Fileira {$rodrigo->getFileira()}, Número {$rodrigo->getNumero()}, Tipo {$rodrigo->getTipo()}". "<br>";
-echo "Assento: Fileira {$marcela->getFileira()}, Número {$marcela->getNumero()}, Tipo {$marcela->getTipo()}". "<br>";
-echo "Assento: Fileira {$henrique->getFileira()}, Número {$henrique->getNumero()}, Tipo {$henrique->getTipo()}". "<br>";
