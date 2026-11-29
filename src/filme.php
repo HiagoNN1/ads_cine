@@ -1,12 +1,13 @@
-
- <?php 
+<?php 
 
 declare(strict_types=1);
 
 /**
  * Classe: Filme
  * Responsável: Ana Clara (RA 2026106090014)
- * Descrição: representa um filme do cinema, com seus dados e suas sessões.
+ * Descrição: foi feito a classe filme do cinema DS Cine. Guarda os dados do filme
+ * (título, gênero, duração, classificação, sinopse, idioma e formato) e a lista
+ * de sessões em que ele é exibido. Valida título e duração antes de gravar.
  */
 
 
@@ -65,8 +66,8 @@ class Filme{
     }
 
     public function setTitulo(string $titulo): void{
-        if(trim($titulo) === ""){
-            throw new InvalidArgumentException("O título do filme não pode ser vazio.");
+        if (trim($titulo) === ""){
+          throw new InvalidArgumentException("O título do filme não pode ser vazio.");
         }
         $this->titulo = $titulo;
     }
@@ -74,14 +75,14 @@ class Filme{
         $this->genero = $genero;
     }
         
-        public function setDuracao(int $duracao): void{
+    public function setDuracao(int $duracao): void{
         if ($duracao <= 0) {
         
             throw new InvalidArgumentException("A duração deve ser maior que zero.");
         }
         $this->duracao = $duracao;
     }
-    }
+    
     public function setClassificacao(string $classificacao): void{
         $this->classificacao = $classificacao;
     }
@@ -95,6 +96,4 @@ class Filme{
         $this->formato = $formato;
     }
 
-
 }
->?
