@@ -55,13 +55,24 @@ class Sessao{
      */
       public function venderAssento(Assento $assento): void{
             if ($this-> assentoOcupado($assento)){
-                throw new AssentoOcupadoException("Assento assento já está ocupado nessa sessão");
+                throw new AssentoOcupadoException("Assento já está ocupado nessa sessão");
             }
             if( $this-> estaLotada()){
                 throw new SessaoLotadaException("Esta sessão está lotada");
             }
             $this->assentos_vendidos[] = $assento;
         }
+        public function liberarAssento(Assento $assento): void{
+            foreach($this->assentos_vendidos as $indice => $vendido){
+                if($vendido == $assento){
+                    unset($this->assentos_vendidos[$indice]);
+                    $this->assentos_vendidos = array_values($this->assentos_vendidos);
+                    return;
+                }
+            }
+        }
+
+
     }
 
 
