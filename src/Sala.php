@@ -1,13 +1,26 @@
 <?php
 
+/**
+ * - Classe: Sala
+ * - Responsável: Emanuela Alencar (RA 2026106090022)
+ * - Descrição: Representa uma sala de cinema, gerenciando sua identificação, capacidade, configuração de exibição 3D e organização dos assentos.
+ */
+
 class Sala
 {
+    // Atributos
     private int $numeroDaSala;
     private int $capacidade;
     private array $assentos = [];
+
     private bool $possui3D;
 
-    public function __construct(int $numeroDaSala, int $capacidade, bool $possui3D = false) {
+    // Construtor
+    public function __construct(
+        int $numeroDaSala,
+        int $capacidade,
+        bool $possui3D = false
+    ) {
         $this->setNumeroDaSala($numeroDaSala);
         $this->setCapacidade($capacidade);
         $this->setPossui3D($possui3D);
@@ -31,6 +44,39 @@ class Sala
     public function getAssentos(): array
     {
         return $this->assentos;
+    }
+
+    public function setNumeroDaSala(int $numeroDaSala): void
+    {
+        if ($numeroDaSala <= 0) {
+            throw new InvalidArgumentException(
+                "O número da sala deve ser maior que zero."
+            );
+        }
+
+        $this->numeroDaSala = $numeroDaSala;
+    }
+
+    public function setCapacidade(int $capacidade): void
+    {
+        if ($capacidade <= 0) {
+            throw new InvalidArgumentException(
+                "A capacidade deve ser maior que zero."
+            );
+        }
+
+        if ($capacidade < count($this->assentos)) {
+            throw new InvalidArgumentException(
+                "A capacidade não pode ser inferior à quantidade de assentos cadastrados."
+            );
+        }
+
+        $this->capacidade = $capacidade;
+    }
+
+    public function setPossui3D(bool $possui3D): void
+    {
+        $this->possui3D = $possui3D;
     }
 
     public function adicionarAssento(Assento $assento): bool
@@ -74,7 +120,4 @@ class Sala
     {
         return count($this->assentos);
     }
-
 }
-
-?>
