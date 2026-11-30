@@ -10,11 +10,11 @@ abstract class Ingresso{
     const STATUS_ATIVO = 'ativo';
     const STATUS_REEMBOLSO = 'reembolsado';
 
-    private static int $total_emitidos =0;
+    private static int $totalEmitidos =0;
 
     protected Sessao $sessao;
     protected Assento $assento;
-    private string $codigo_qr;
+    private string $codigoQr;
     private string $status;
 
    /**
@@ -25,9 +25,9 @@ abstract class Ingresso{
     $sessao->venderAssento($assento);
     $this->sessao = $sessao;
     $this->assento = $assento;
-    $this->codigo_qr = strtoupper(substr(md5(uniqid('', true)), 0, 10));
+    $this->codigoQr = strtoupper(substr(md5(uniqid('', true)), 0, 10));
     $this->status = self::STATUS_ATIVO;
-    self::$total_emitidos++;
+    self::$totalEmitidos++;
    }
    abstract public function calcularPreco(): float;
    abstract public function getTipo(): string;
@@ -45,13 +45,13 @@ abstract class Ingresso{
    public function getAssento(): Assento{
     return $this->assento;
    }
-   public function getCodigo_qr(): string{
-    return $this->codigo_qr;
+   public function getCodigoQr(): string{
+    return $this->codigoQr;
    }
    public function getStatus(): string{
     return $this->status;
    }
-   public static function getTotal_emitidos(): int{
-    return self::$total_emitidos;
+   public static function getTotalEmitidos(): int{
+    return self::$totalEmitidos;
    }
 }
