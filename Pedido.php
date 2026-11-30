@@ -1,12 +1,11 @@
 <?php
 /**
- * - Classe: Pedido
- * - Responsável: Anna Buarque (RA 2026106090016)
- * - Descrição: Representa o pedido realizado no sistema de cinema, contendo os itens (ingressos/produtos) e o pagamento associado.
+ - - Classe: Pedido
+ - - Responsável: Anna Buarque (RA 2026106090016)
+ - - Descrição: Representa o pedido realizado no sistema de cinema, contendo os itens (ingressos) e o pagamento associado.
  */
 
-// Exceção customizada exigida pelo trabalho
-class PedidoVazioException extends Exception {
+class PedidoVazioException extends CinemaException {
     public function __construct(string $mensagem = "O pedido não possui nenhum item!", int $codigo = 0, ?Throwable $previous = null) {
         parent::__construct($mensagem, $codigo, $previous);
     }
@@ -16,7 +15,7 @@ class Pedido
 {
     private int $id;
     private array $itens; 
-    private ?object $pagamento; 
+    private ?Pagamento $pagamento; 
     private string $status;
 
     public function __construct(int $id, array $itens = [])
@@ -27,12 +26,12 @@ class Pedido
         $this->status = "Aberto";
     }
 
-    public function adicionarItem(object $item): void
+    public function adicionarItem(Ingresso $item): void
     {
         $this->itens[] = $item;
     }
     
-    public function definirPagamento(object $pagamento): void
+    public function definirPagamento(Pagamento $pagamento): void
     {
         $this->pagamento = $pagamento;
         $this->status = "Aguardando Pagamento";
@@ -40,16 +39,13 @@ class Pedido
     
     public function calcularTotal(): float
     {
-        // Lança a exceção customizada se o pedido estiver vazio
         if (empty($this->itens)) {
             throw new PedidoVazioException("Erro: Não é possível calcular o total de um pedido sem itens!");
         }
 
         $total = 0.0;
-        foreach ($this->itens as $item) {
-            if (method_exists($item, 'getPreco')) {
-                $total += $item->getPreco();
-            }
+        foreach ($this->itens as $ingresso) {
+            $total += $ingresso->calcularPreco();
         }
         return $total;
     }
@@ -64,7 +60,7 @@ class Pedido
         return $this->itens;
     }
 
-    public function getPagamento(): ?object
+    public function getPagamento(): ?Pagamento
     {
         return $this->pagamento;
     }
