@@ -4,6 +4,7 @@
  - - Responsável: Anna Buarque (RA 2026106090016)
  - - Descrição: Representa o pedido realizado no sistema de cinema, contendo os itens (ingressos) e o pagamento associado.
  */
+require_once __DIR__ . '/exceptions/CinemaException.php';
 
 class PedidoVazioException extends CinemaException {
     public function __construct(string $mensagem = "O pedido não possui nenhum item!", int $codigo = 0, ?Throwable $previous = null) {
