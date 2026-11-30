@@ -1,7 +1,7 @@
 <?php
 /**
  * Classe: Pagamento
- * Responsável: Maria Souza (RA 2026106090024)
+ * Responsável: Diego (RA 2026106090024)
  * Descrição: Esta classe representa um pagamento e contém métodos para processar o pagamento, 
  * verificar o status e gerar recibos.
  */
