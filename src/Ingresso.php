@@ -1,4 +1,10 @@
 <?php
+/**
+ * Classe: Ingresso
+ * Responsável: Hiago Figueiredo (RA: 2026106090002)
+ * Descrição: classe abstrata (contrato comum) de todos os ingressos do cinema.
+ *            Criar um ingresso equivale a vender o assento na sessão.
+ */
 
 abstract class Ingresso{
     const STATUS_ATIVO = 'ativo';
@@ -26,5 +32,26 @@ abstract class Ingresso{
    abstract public function calcularPreco(): float;
    abstract public function getTipo(): string;
 
+   public function reembolsar(): void{
+    if ($this->status === self::STATUS_ATIVO){
+        $this->status = self::STATUS_REEMBOLSO;
+        $this->sessao->liberarAssento($this->assento);
 
+    }
+   }
+   public function getSessao(): Sessao{
+    return $this->sessao;
+   }
+   public function getAssento(): Assento{
+    return $this->assento;
+   }
+   public function getCodigo_qr(): string{
+    return $this->codigo_qr;
+   }
+   public function getStatus(): string{
+    return $this->status;
+   }
+   public static function getTotal_emitidos(): int{
+    return self::$total_emitidos;
+   }
 }
