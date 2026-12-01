@@ -85,7 +85,7 @@ classDiagram
 
 ### Menu no terminal
 
-funciona no **XAMPP**: copie a pasta do projeto para `htdocs` e acesse `http://localhost/ads_cine-master/ads_cine-master/index.php`.
+funciona no **XAMPP**: copie a pasta do projeto para `htdocs` e acesse `[http://localhost/ads_cine/]`.
 
 > Os dados do menu web ficam apenas na sessão do navegador (não há banco de dados).
 
